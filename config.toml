@@ -102,6 +102,11 @@ enableEmoji = true
     title = "About"
     url = "/about/"
     weight = 2
+  [[menu.header]]
+    name = "CV"
+    title = "CV"
+    url = "/pauloo_cv.pdf"
+    weight = 3
 
 # see https://gohugo.io/about/hugo-and-gdpr/    
 [privacy]

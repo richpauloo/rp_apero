@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!--
+  Source for static/pauloo_cv.pdf. To rebuild the PDF, from the repo root:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+      --print-to-pdf=static/pauloo_cv.pdf cv_src/pauloo_cv.html
+  Update the date in the @page footer below when you edit.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Richard (Rich) Pauloo — Curriculum Vitae</title>
+<style>
+  @page {
+    size: letter;
+    margin: 1.15in 1in 0.9in 1in;
+    @top-center {
+      content: "RICHARD (RICH) PAULOO\A CURRICULUM VITAE";
+      white-space: pre;
+      font: 12pt/1.15 "Times New Roman", Times, serif;
+      vertical-align: bottom;
+      padding-bottom: 14pt;
+    }
+    @bottom-left {
+      content: "7 December 2026";
+      font: italic 11pt "Times New Roman", Times, serif;
+    }
+    @bottom-right {
+      content: counter(page);
+      font: 11pt "Times New Roman", Times, serif;
+    }
+  }
+  @page :first { @top-center { content: none; } }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 12pt/1.17 "Times New Roman", Times, serif;
+    color: #000;
+  }
+  a { color: #1155cc; }
+  a.plain { color: inherit; text-decoration: none; }
+
+  header.title { text-align: center; margin-bottom: 18pt; }
+  header.title .name { font-weight: bold; font-size: 12pt; }
+  .contact { display: flex; justify-content: space-between; margin-bottom: 20pt; }
+  .contact div:last-child { text-align: right; }
+
+  h2 {
+    font-size: 11pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 20pt 0 10pt;
+    padding-bottom: 2pt;
+    border-bottom: 1px solid #000;
+    break-after: avoid;
+  }
+  section:first-of-type h2 { margin-top: 0; }
+
+  /* Dated rows: date column + body */
+  .rows { margin: 0 0 0 10pt; }
+  .row { display: grid; grid-template-columns: 1.05in 1fr; break-inside: avoid; }
+  .row + .row { margin-top: 1pt; }
+  .row .when { white-space: nowrap; }
+  .row .what { padding-left: 4pt; }
+  .edu .row { grid-template-columns: 0.45in 1fr; }
+  .edu .row + .row { margin-top: 2pt; }
+
+  .role { margin: 0; }
+  .role-list { margin: 2pt 0 4pt; padding-left: 16pt; }
+  .role-list li { margin: 1pt 0; }
+
+  /* Numbered (descending) and bulleted lists */
+  ol.num { list-style: none; margin: 0; padding: 0 0 0 10pt; }
+  ol.num li { display: grid; grid-template-columns: 0.35in 1fr; margin-bottom: 1pt; break-inside: avoid; }
+  ol.num li::before { content: attr(data-n) "."; }
+  ul.bul { margin: 0; padding-left: 36pt; }
+  ul.bul li { padding-left: 6pt; margin-bottom: 1pt; break-inside: avoid; }
+
+  .total { margin: 0 0 8pt 10pt; }
+  .skills { margin: 0; }
+  em.j { font-style: italic; }
+</style>
+</head>
+<body>
+
+<header class="title">
+  <div class="name">RICHARD (RICH) PAULOO</div>
+  <div>CURRICULUM VITAE</div>
+</header>
+
+<div class="contact">
+  <div>he/him/his<br><a href="mailto:richpauloo@gmail.com">richpauloo@gmail.com</a></div>
+  <div>Website: <a href="https://richpauloo.com/">https://richpauloo.com</a><br>Github: <a href="https://github.com/richpauloo">https://github.com/richpauloo</a></div>
+</div>
+
+<section class="edu">
+  <h2>Education</h2>
+  <div class="rows">
+    <div class="row"><div class="when">2020</div><div class="what"><b>Ph.D. Hydrology.</b> Designated Emphasis in Climate Change, Water, and Society.<br>University of California, Davis</div></div>
+    <div class="row"><div class="when">2011</div><div class="what"><b>B.A. Integrative Biology.</b> Minor in Conflict Resolution.<br>University of California, Berkeley</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Employment History</h2>
+  <div class="rows">
+    <div class="row"><div class="when">2026 – present</div><div class="what">
+      <p class="role"><b>Accenture</b>, Senior Manager (Consultant &amp; Manager, 2022 – 2026): <i>remote sensing, geospatial, AI, and climate/weather SME; originate new business and lead teams delivering technology for electric utilities; manage $6MM/yr in project delivery.</i></p>
+      <ul class="role-list">
+        <li><b>Team leadership:</b> lead an AI Solutions &amp; Engineering team of AI, data, and platform engineers.</li>
+        <li><b>AI architect:</b> build enterprise agents for North American utilities in highly regulated, hybrid multi-cloud environments, navigating cross-functional groups to take agents to production.</li>
+        <li><b>AI weather (NVIDIA–Accenture partnership):</b> downscale and validate NVIDIA Earth-2 models (FourCastNet, CorrDiff) and NWP (IFS, GFS, HRRR, RRFS) against ground sensor networks (GHCNh) for asset performance under extreme weather.</li>
+        <li><b>Wildfire:</b> prioritize utility poles in high fire threat areas for vegetation maintenance with satellite imagery (Planet, Sentinel).</li>
+        <li><b>Climate resilience:</b> quantify extreme heat and sea level rise impacts on demand, capacity, asset depreciation, and disadvantaged communities with climate models (CMIP6, CoSMoS).</li>
+      </ul>
+    </div></div>
+    <div class="row"><div class="when">2019 – 2022</div><div class="what"><b><a href="https://waterdatalab.com/">Water Data Lab</a></b>, Co-Founder &amp; Data Scientist: <i>hydrologic data science &amp; engineering</i></div></div>
+    <div class="row"><div class="when">2019 – 2022</div><div class="what"><b>Larry Walker Associates</b>, Hydrologist: <i>numerical and statistical modeling of hydroclimate; sensor network installation; co-manage $2MM/yr for regulatory compliance and groundwater sustainability project work</i></div></div>
+    <div class="row"><div class="when">2015 – 2020</div><div class="what"><b>NSF and US-China Clean Energy Research Center</b>, Graduate Researcher</div></div>
+    <div class="row"><div class="when">2015 – 2015</div><div class="what"><b>National Geographic Student Expeditions</b> (Thailand), Expedition Lead</div></div>
+    <div class="row"><div class="when">2012 – 2015</div><div class="what"><b>NatureBridge</b> 501(c)3 (Yosemite, Marin), Environmental Science Teacher</div></div>
+    <div class="row"><div class="when">2011 – 2012</div><div class="what"><b>UC Berkeley</b>, Undergraduate Research Assistant</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Media Coverage</h2>
+  <ul class="bul">
+    <li>PBS (2024). “<a href="https://www.youtube.com/watch?v=7ALeNj7cp_s">Weathered: Earth’s Extremes – Water Whiplash</a>.”</li>
+    <li>The Los Angeles Times (2023). “<a href="https://www.latimes.com/environment/story/2023-09-20/thousands-of-central-valley-water-wells-risk-failure">Thousands of California wells are at risk of drying up despite landmark water law</a>.”</li>
+    <li>Newsweek (2023). “<a href="https://www.newsweek.com/california-drought-rain-reservoirs-groundwater-1772590">What Will It Take To Get California Completely Out of Drought?</a>”</li>
+    <li>The Los Angeles Times (2021). “<a href="https://www.latimes.com/environment/story/2021-12-16/its-a-race-to-the-bottom-for-agricultural-wells">Despite California groundwater law, aquifers keep dropping in a ‘race to the bottom’</a>.”</li>
+    <li>New Scientist (2021). “<a href="https://www.newscientist.com/article/2264206-groundwater-that-supports-world-food-chain-may-become-too-salty-to-use/">Groundwater that supports world food chain may become too salty to use</a>.”</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Refereed Journal Publications</h2>
+  <ol class="num">
+    <li data-n="11"><span>Kourakos, G., <b>Pauloo, R.A.</b>, and Harter, T. (2024). “An Imputation Method for Simulating 3D Well Screen Locations from Limited Regional Well Log Data.” <i>Groundwater</i>. <a href="https://ngwa.onlinelibrary.wiley.com/doi/10.1111/gwat.13424">10.1111/gwat.13424</a></span></li>
+    <li data-n="10"><span>Wang, C., <b>Pauloo, R.A.</b>, and Fogg, G. E. (2024). “Groundwater basin openness and sustainability.” <i>Water Resources Research</i>. <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023WR035446">10.1029/2023WR035446</a></span></li>
+    <li data-n="9"><span>Bostic, D., Mendez-Barrientos, L., <b>Pauloo, R.A.</b>, Dobbin, K., and MacClements, V. (2023). “Thousands of domestic and public supply wells face failure despite groundwater sustainability reform in California’s Central Valley.” <i>Nature Scientific Reports</i>, <i>13</i>(1), 14797. <a href="https://www.nature.com/articles/s41598-023-41379-9">10.1038/s41598-023-41379-9</a>.</span></li>
+    <li data-n="8"><span>Castrellón, M. G., <b>Pauloo, R. A.</b>, Popescu, I., and Fábrega, J. (2023). “ONASP: A web application for groundwater data visualization in Panama.” <i>IOP Conference Series: Earth and Environmental Science</i> (Vol. 1136, No. 1, p. 012028). <a href="https://iopscience.iop.org/article/10.1088/1755-1315/1136/1/012028">10.1088/1755-1315/1136/1/012028</a>.</span></li>
+    <li data-n="7"><span>Guo, Z., Fogg, G. E., Chen, K., <b>Pauloo, R.A.</b>, and Zheng, C. (2023). “Sustainability of regional groundwater quality in response to managed aquifer recharge.” <i>Water Resources Research</i>, <i>59</i>(1), e2021WR031459. <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021WR031459">10.1029/2021WR031459</a>.</span></li>
+    <li data-n="6"><span>Ahamed, A., Knight, R., Alam, S., <b>Pauloo, R.A.</b>, and Melton, F. (2022). “Assessing the utility of remote sensing data to accurately estimate changes in groundwater storage.” <i>Science of The Total Environment</i>, <i>807</i>, 150635. <a href="https://doi.org/10.1016/j.scitotenv.2021.150635">10.1016/j.scitotenv.2021.150635</a>.</span></li>
+    <li data-n="5"><span><b>Pauloo, R. A.</b>, Fogg, G. E., Guo, Z., and Henri, C. V. (2021). “Mean flow direction modulates non‐fickian transport in a heterogeneous alluvial aquifer‐aquitard system.” <i>Water Resources Research</i>, <i>57</i>(3), e2020WR028655. <a href="https://doi.org/10.1029/2020WR028655">10.1029/2020WR028655</a>.</span></li>
+    <li data-n="4"><span><b>Pauloo, R. A.</b>, Fogg, G. E., Guo, Z., and Harter, T. (2021). “Anthropogenic basin closure and groundwater salinization (ABCSAL).” <i>Journal of Hydrology</i>, <i>593</i>, 125787. <a href="https://www.sciencedirect.com/science/article/pii/S0022169420312488">10.1016/j.jhydrol.2020.125787</a>.</span></li>
+    <li data-n="3"><span>Calderwood, A.J., <b>Pauloo, R.A.</b>, Yoder, A.M., and Fogg, G.E. “Low-Cost, Open Source Wireless Sensor Network for Real-Time, Scalable Groundwater Monitoring.” <i>Water</i>. 2020; 12(4):1066. <a href="https://doi.org/10.3390/w12041066">10.3390/w12041066</a>.</span></li>
+    <li data-n="2"><span><b>Pauloo, R. A.</b>, Escriva-Bou, A., Dahlke, H., Fencl, A., Guillon, H., and Fogg, G. E. "Domestic well vulnerability to drought duration and unsustainable groundwater management in California’s Central Valley." <i>Environmental Research Letters</i> 15.4 (2020): 044010. <a href="https://iopscience.iop.org/article/10.1088/1748-9326/ab6f10/meta">10.1088/1748-9326/ab6f10</a>.</span></li>
+    <li data-n="1"><span>Hwang, L. J., <b>Pauloo, R. A.</b>, and Carlen J. (2020) “Assessing the Impact of Outreach Through Software Citation for Community Software in Geodynamics.” <i>Computing in Science &amp; Engineering</i>, vol. 22, no. 1, pp. 16-25. <a href="https://doi.org/10.1109/MCSE.2019.2940221">10.1109/MCSE.2019.2940221</a>.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Invited Talks and Lectures</h2>
+  <ol class="num">
+    <li data-n="5"><span><b>Pauloo, R.A.</b>, Guo, Z., Henri, C.V., and Fogg G.E. (2020). “Mean flow direction modulates non-Fickian transport in a heterogeneous alluvial aquifer-aquitard system.” AGU Fall Meeting, 2020.</span></li>
+    <li data-n="4"><span><b>Pauloo, R.A.</b> (2020) “Peril and Promise: Groundwater Overdraft &amp; Next Generation Monitoring.” We Manage What We Measure: A Napa Water Forum.</span></li>
+    <li data-n="3"><span><b>Pauloo, R.A.</b> (2020) “Understanding the Impacts of Regional-Scale Aquifer Depletion: Numerical and Data-Driven Models of Basin Salinization, Contaminant Transport, and Well Failure.” Lawrence Berkeley Lab.</span></li>
+    <li data-n="2"><span><b>Pauloo, R.A.</b> (2019). "Reproducible, Open-Source, Transparent Data Analysis (and more) in Python and R." California State Water Resources Control Board.</span></li>
+    <li data-n="1"><span><b>Pauloo, R.A.</b>, Fogg, G.E., Escriva-Bou, A., Fencl, A., Guillon H. (2019). "An Overview of Domestic Well Data in California’s Central Valley: Opportunities for Informed Risk Assessment." California State Water Resources Control Board Drinking Water Needs Assessment Workshop.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Decision Support Tools</h2>
+  <ul class="bul">
+    <li><b>gspdrywells.com</b>: forecasted dry wells due to aquifer depletion in California’s Central Valley, funded by <a href="https://ai4edatasetspublicassets.blob.core.windows.net/grantee-profiles/Leadership%20Counsel_US_Bio_AI4E%20Grantee%20Profile.pdf">Microsoft AI for Earth</a>; reported in <a href="https://www.nature.com/articles/s41598-023-41379-9"><i>Nature Scientific Reports</i></a> and <a href="https://iopscience.iop.org/article/10.1088/1748-9326/ab6f10/meta"><i>Environmental Research Letters</i></a>.</li>
+    <li><a href="http://calwaterquality.com/"><b>calwaterquality.com</b></a>: automated consumer confidence reports for 2,067 California public water systems.</li>
+    <li><a href="https://mgcastre.shinyapps.io/ONASP/"><b>National Groundwater Observatory of Panama</b></a>: reported in <a href="https://iopscience.iop.org/article/10.1088/1755-1315/1136/1/012028"><i>IOP Conference Series</i></a>.</li>
+    <li><a href="https://github.com/richpauloo/cosumnes_shiny"><b>California Groundwater Observatory</b></a>: reported in <a href="https://www.mdpi.com/2073-4441/12/4/1066"><i>Water</i></a>.</li>
+    <li><a href="https://richpauloo.shinyapps.io/cig_nlp/"><b>Computational Infrastructure for Geodynamics</b></a>: contextualizing geodynamic software citations; reported in <a href="https://doi.org/10.1109/MCSE.2019.2940221"><i>Computing in Science &amp; Engineering</i></a>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Open-Source Software, Data, and Curriculum</h2>
+  <ul class="bul">
+    <li><a href="https://r4wrds.netlify.app/"><b>R for Water Resources Data Science</b></a>: courses in <a href="https://r4wrds.netlify.app/intro/">introductory</a> and <a href="https://r4wrds.netlify.app/intermediate/">intermediate</a> data science for environmental scientists, geologists, and water resources engineers.</li>
+    <li><a href="https://github.com/SimpleLab-Inc/wsb"><b>U.S.A. water service boundaries</b></a>: spatial boundary <a href="https://www.hydroshare.org/resource/6f3386bb4bc945028391cfabf1ea252e/">data</a> for 44,919 community water systems that deliver tap water to 307 million people in the US (97.22% of the population served by active community water systems and 90.85% of active community water systems).</li>
+    <li><a href="https://github.com/richpauloo/textme"><b>textme</b></a>: an R package for text message notifications after long-running computer simulations complete.</li>
+    <li><a href="https://caopenwater.github.io/sdwisard/index.html"><b>sdwisard</b></a>: an R package to query the California Drinking Water Information System (SDWIS) database.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Selected Non-Refereed Publications</h2>
+  <ol class="num">
+    <li data-n="7"><span><b>Pauloo, R.A.,</b> Escriva-Bou, A. (2021). “Opinion: How better data can help California avoid a drinking water crisis.” <a href="https://calmatters.org/environment/climate-change/2021/06/how-better-data-can-help-california-avoid-a-drinking-water-crisis/"><i>Cal Matters</i></a>. Originally published by the <a href="https://www.ppic.org/blog/commentary-how-better-data-can-help-california-avoid-a-drinking-water-crisis/"><i>Public Policy Institute of California</i></a>.</span></li>
+    <li data-n="6"><span><b>Pauloo, R.A.,</b> Fogg, G.E. (2021). “Groundwater Salinization in California’s Tulare Lake Basin, the ABCSAL model.” <a href="https://californiawaterblog.com/2021/02/21/groundwater-salinization-in-californias-tulare-lake-basin-the-abcsal-model/"><i>California Water Blog</i></a>.</span></li>
+    <li data-n="5"><span><b>Pauloo, R.A.,</b> Foglia, L., Applegate O., Grovhoug, T. (2021). “South American Subbasin Groundwater Sustainability Plan, Section 3 – Sustainable Management Criteria.” [<a href="http://www.sasbgroundwater.org/assets/pdf/resources/complete/FinalPDFs/SASbGSP_Section3_FINAL_10292021_forWP.pdf">PDF</a>]</span></li>
+    <li data-n="4"><span><b>Pauloo, R.A.</b>, Weiner, J. (2021). “South American Subbasin Groundwater Sustainability Plan, Appendix 3A – Interconnected Surface Water.” [<a href="http://www.sasbgroundwater.org/assets/pdf/resources/complete/FinalPDFs/SASbGSP_App3A_ISW_2021_10_01.pdf">PDF</a>]</span></li>
+    <li data-n="3"><span><b>Pauloo, R.A.</b> (2021). “South American Subbasin Groundwater Sustainability Plan, Section 3C – Vulnerable Well Impact Analysis.” [<a href="http://www.sasbgroundwater.org/assets/pdf/resources/complete/FinalPDFs/SASbGSP_App3C_VulnerableWell_2021_10_01.pdf">PDF</a>]</span></li>
+    <li data-n="2"><span><b>Pauloo, R.A.,</b> Foglia, L., Applegate O., Tolley, D. (2021). “Sierra Valley Groundwater Sustainability Plan, Section 3 – Sustainable Management Criteria.” [<a href="https://www.sierravalleygmd.org/files/65e52db3f/Chapter+3+Sustainable+Management+Critieria.pdf">PDF</a>]</span></li>
+    <li data-n="1"><span>Bostic, D., Dobbin, K., <b>Pauloo, R.A.</b>, Mendoza, J., Kuo, M., and London, J. (2020). “Sustainable for Whom? The Impact of Groundwater Sustainability Plans on Domestic Wells.” <i>Pacific Institute</i>. [<a href="https://regionalchange.ucdavis.edu/sites/g/files/dgvnsk986/files/inline-files/FullReport_GSPanalysisv3%20%281%29.pdf">PDF</a>]</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Conferences, Workshops, and Conference Sessions Convened and Chaired</h2>
+  <ul class="bul">
+    <li>“<a href="https://agu.confex.com/agu/fm16/meetingapp.cgi/Session/13694">U42A</a>: Integration of Climate, Hydrology, Social Science, and Water Management: Connecting Hydroclimate Models with Stakeholder Need.” AGU Fall Meeting, 2016. Role: Chair.</li>
+    <li>“Weathering Change: The Impact of Climate and the Sustainable Groundwater Management Act on California’s Water.” Climate Change, Water, and Society IGERT at UC Davis, 2016. Role: Co-Convener.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Selected Conference Abstracts</h2>
+  <ul class="bul">
+    <li>Wang, C., <b>Pauloo, R.A.</b>, and Fogg, G.E. (2021) "Groundwater Salinization Under Irrigated Farmlands: Impact of Groundwater Development Strength and Basin Closure Status." AGU Fall Meeting, 2021.</li>
+    <li>Escriva-Bou, A., <b>Pauloo, R.A.</b>, and Lewis, S. (2021) "Assessing risks of water shortages for small communities in California’s Central Valley by forecasting groundwater elevation and predicting well failure." AGU Fall Meeting, 2021.</li>
+    <li><b>Pauloo, R.A.</b>, Bostic, D., Monaco, A., and Hammond, K. (2021). gspdrywells.com: An Open-Source Tool to Estimate Impacts to Vulnerable Wells and Support GSP Development. California Water Quality Health Indicators and Data Science Symposium.</li>
+    <li>Ahamed, A., Knight, R.J., <b>Pauloo, R.A.</b>, Melton, F.S., Wei, Z. (2020). “Development of a Remote-Sensing-Based Method to Monitor Changes in Groundwater Storage.” AGU Fall meeting, 2020.</li>
+    <li><b>Pauloo, R.A.</b> (2020). calwaterquality.com: Automated Consumer Confidence Reports for streamlined water quality data.” California Water Quality Health Indicators and Data Science Symposium.</li>
+    <li>Fogg G.E., <b>Pauloo, R.A.</b>, and Guo, Z. (2019). “The Existential, Unanticipated Threat of Groundwater Basin Closure.” AGU Fall Meeting, 2019.</li>
+    <li><b>Pauloo, R.A.</b>, Guo, Z., Henri, C.V., and Fogg G.E. (2019). “Gradient-based Travel Path Dependency of Non-Point Source Contaminant Transport.” AGU Fall Meeting, 2019.</li>
+    <li>Fogg G.E., <b>Pauloo, R.A.</b>, and Guo, Z. (2019). “The Unanticipated Threat of Groundwater Basin Closure on Sustainability.” AGU Chapman Conference on the Quest for Sustainability of Heavily Stressed Aquifers at Regional to Global Scales. Valencia, Spain.</li>
+    <li><b>Pauloo, R.A.</b>, Guo, Z., Harter, T., and Fogg G.E. (2019). "Groundwater Development Induced Basin Closure: An Unrecognized Threat to Water Quality Sustainability." AGU Chapman Conference on the Quest for Sustainability of Heavily Stressed Aquifers at Regional to Global Scales. Valencia, Spain.</li>
+    <li>Ahamed, A., Knight, R., Melton, F.S., <b>Pauloo, R.A.</b>, and Wei, Z., (2019). “Remote Sensing-Based Estimation of Groundwater Storage Changes in California’s Central Valley.” AGU Chapman Conference on the Quest for Sustainability of Heavily Stressed Aquifers at Regional to Global Scales. Valencia, Spain.</li>
+    <li>Van Schmidt, N., Wilson, T.S., Flint, L.E., <b>Pauloo, R.A.</b>, and Langridge, R. (2019). "Modeling the vulnerability of socio-ecological communities to groundwater shortages during drought at a regional scale." AGU Fall Meeting, 2019.</li>
+    <li><b>Pauloo, R.A.</b>, Yoder, A., Calderwood, A., and Fogg G.E. (2018). “Development of a California Groundwater Observatory.” Reimagining California Water: UC Water and UCANR Annual Meeting.</li>
+    <li><b>Pauloo, R.A.</b>, Guo, Z., Henri, C.V., and Fogg G.E. (2018). “Upscaling Regional, 3D, Non-Fickian Solute Transport with 2D Equivalent Models.” AGU Fall Meeting, 2018.</li>
+    <li>He, X., Zhan Y., <b>Pauloo, R.A.</b>, Zheng, C., Guo, Z., Fogg, G.E. (2018) “Model Comparison and Sensitivity Analysis of Groundwater Salt Balance Calculations in the North China Plain and Tulare Basin, California.” AGU Fall Meeting, 2018.</li>
+    <li><b>Pauloo, R.</b>, Guo, Z., and Fogg G.E. (2016). “Modeling Effects of Groundwater Basin Closure, and Reversal of Closure, on Groundwater Quality.” AGU Fall Meeting, 2017.</li>
+    <li>Guo, Z., <b>Pauloo, R.A.</b>, Henri, C.V., and Fogg G.E. (2017). “Assessment of applications of transport models on regional scale solute transport.” AGU Fall Meeting, 2017.</li>
+    <li>Guo, Z., <b>Pauloo, R.A.</b>, and Fogg G.E. (2016). “Assessing the groundwater salinization in closed hydrologic basins due to overdraft.” AGU Fall Meeting, 2016.</li>
+    <li><b>Pauloo, R.A.</b>, Guo, Z., and Fogg G.E. (2016). “The Slow Moving Threat of Groundwater Salinization: Mechanisms, Costs, and Adaptation Strategies.” AGU Fall Meeting, 2016.</li>
+    <li><b>Pauloo, R.A.</b>, Guo, Z., and Fogg G.E. (2016). “Investigating groundwater sustainability water quality degradation California’s Tulare Basin using a Simple Mixing Model.” Groundwater Resources Association Annual Meeting.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Awards</h2>
+  <ul class="bul">
+    <li>Winner, California Water Data Challenge. “gspdrywells.com: forecasted dry wells due to aquifer depletion.” 2021. $1,500. (statewide)</li>
+    <li>Winner, California Water Data Challenge. “sdwisard: an R package to query the California Drinking Water Information System (SDWIS).” 2021. $1,500. (statewide)</li>
+    <li>American Geophysical Union Outstanding Student Presentation Award (AGU OPSA), awarded to the top 2-5% of presenters. 2019. $200. (international)</li>
+    <li>Winner, California Water Data Challenge. “calwaterquality.com: automated consumer confidence reports for 2,067 California public water systems.” 2019. $1,500. (statewide)</li>
+    <li>Winner, California Water Data Challenge. “Central Valley well vulnerability.” 2018. $1,500. (statewide)</li>
+    <li>NASA Hyperwall Data Visualization and Storytelling Competition at AGU. “Predicting domestic well failure in California with Open Data and Machine Learning.” 2018. $1,000. (international)</li>
+    <li>NSF-GRFP Honorable Mention. 2016. (national)</li>
+    <li>Guardian Professions Program for Former Foster Youth Research Award. $5,000. (university-level)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Grants and Funding</h2>
+  <p class="total">Total funding awarded: <b>$264,700</b></p>
+  <ol class="num">
+    <li data-n="3"><span>Environmental Policy Innovation Center. “Creation of a Nationwide Water Service Boundary Layer.” 2022. <b>$60,000</b>. Role: PI.</span></li>
+    <li data-n="2"><span>Microsoft Artificial Intelligence for Earth. “Forecasting Regional-Scale Water Shortages Caused by Drought.” 2020-2021. <b>$100,000</b>. Role: PI.</span></li>
+    <li data-n="1"><span>National Science Foundation Integrative Graduate Education &amp; Research Traineeship in Climate Change, Water and Society. 2015-2018. <b>$104,700</b>. Role: NSF Trainee.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Outreach, Committees, and Service</h2>
+  <div class="rows">
+    <div class="row"><div class="when">2020 – 2021</div><div class="what">Working Group Chair, California Water Data Consortium (4 hrs/month)</div></div>
+    <div class="row"><div class="when">2020 – 2021</div><div class="what">Mentored high school students in hydrology data science research (1-2 hrs/week)</div></div>
+    <div class="row"><div class="when">2019 – 2020</div><div class="what">Co-created the Global Groundwater Statement (<a href="https://groundwaterstatement.org/">https://groundwaterstatement.org</a>), a call to action that gathered more than 1,000 signatories of leading groundwater scientists from ~100 countries (5 hrs/month)</div></div>
+    <div class="row"><div class="when">2019 – present</div><div class="what">Journal Referee: Water Resources Research, Irrigation Science (adhoc)</div></div>
+    <div class="row"><div class="when">2018 – 2020</div><div class="what">Affiliate, UC Davis Data Lab (2 hrs/month)</div></div>
+    <div class="row"><div class="when">2018 – 2020</div><div class="what">Student Mentor, Hydrologic Sciences Graduate Group (1 hr/month)</div></div>
+    <div class="row"><div class="when">2016 – 2018</div><div class="what">Representative, Hydrologic Sciences Executive Council (1 hr/week)</div></div>
+    <div class="row"><div class="when">2016 – 2018</div><div class="what">Representative, UC Davis Graduate Council Graduate (1 hr/week)</div></div>
+    <div class="row"><div class="when">2015 – 2020</div><div class="what">Member, Guardian Professions Program for Former Foster Youth (1 hr/month)</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <p class="skills">R, Python, SQL, git, Linux, AWS, Azure, Google Earth Engine, MODFLOW, RW3D, ArcGIS, QGIS, Envi, Paraview, Illustrator, LaTeX</p>
+</section>
+
+<section>
+  <h2>Teaching</h2>
+  <div class="rows">
+    <div class="row"><div class="when">2020 – 2025</div><div class="what">“R for water resources data science” introductory and intermediate courses taught to 300+ water resources engineers, geologists, and environmental scientists since 2020 (128 hrs)</div></div>
+    <div class="row"><div class="when">2015 – 2015</div><div class="what">Expedition Lead, National Geographic Student Expeditions (Thailand)</div></div>
+    <div class="row"><div class="when">2012 – 2015</div><div class="what">Environmental Science Educator at NatureBridge, a 501(c)3 (full time job)</div></div>
+    <div class="row"><div class="when">2008 – 2008</div><div class="what">Teaching Assistant, UC Berkeley Engineering Summer School (summer job)</div></div>
+    <div class="row"><div class="when">2008 – 2009</div><div class="what">Co-Instructor, After School Engineering Club, West Oakland Middle School (4 hrs/week)</div></div>
+    <div class="row"><div class="when">2006 – 2008</div><div class="what">Literacy Tutor and Site Director, UC Berkeley Public Service Center, Sylvia Mendez Elementary School (4 hrs/week)</div></div>
+  </div>
+</section>
+
+</body>
+</html>
