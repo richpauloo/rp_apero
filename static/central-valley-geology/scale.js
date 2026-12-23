@@ -1,0 +1,43 @@
+// "Up close, they part ways": both models filtered to one feature size, at true scale over real cities and highways.
+{
+const $=i=>document.getElementById(i),c=$('sz'),X=c.getContext('2d'),view=$('view'),calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// index = band, small to large. r = circle, o = the larger circle it is compared with (km across)
+const B=[{l:'Under 6 km',s:'Under 6',r:0,o:6,t:'6 km (4 miles) is narrower than the city of Merced.'},{l:'6 to 12 km',s:'6–12',r:6,o:12,t:'12 km (7 miles) is about as wide as Modesto.'},{l:'12 to 24 km',s:'12–24',r:12,o:24,t:'24 km (15 miles) is a little wider than Bakersfield.'},{l:'24 to 48 km',s:'24–48',r:24,o:48,t:'48 km (30 miles) is more than twice as wide as Fresno.'},{l:'Over 48 km',s:'Over 48',r:48,o:0,t:'48 km (30 miles) is more than twice as wide as Fresno.'}];
+const HOME={u:84,v:216},TOWN=['Red Bluff','Chico','Yuba City','Sacramento','Stockton','Modesto','Merced','Madera','Fresno','Visalia','Hanford','Tulare','Delano','Bakersfield'];
+let S,px,k=4,at={...HOME},zoom=1,tint=[],timer=0,seen=false,raf=0;
+const ORDER=[4,3,2,1,0],cv=(t)=>{const A=[[91,55,24],[168,112,58],[220,205,176],[95,163,208],[13,85,158]];t=Math.max(0,Math.min(.9999,t))*4;const i=t|0;return A[i].map((v,j)=>v+(A[i+1][j]-v)*(t-i))};
+const val=(b,m,u,v)=>{const x=Math.floor(u/S.cell),y=S.ny-1-Math.floor(v/S.cell);if(x<0||y<0||x>=S.nx||y>=S.ny)return null;const q=px[(y*5*S.nx+b*S.nx+x)*4+m];return q?(q-128)*.004:null};
+function layer(b,m){const id=b*2+m;if(tint[id])return tint[id];const o=new OffscreenCanvas(S.nx,S.ny),x=o.getContext('2d'),I=x.createImageData(S.nx,S.ny),sd=S.bands[b].sd[m],L=Array.from({length:256},(_,q)=>cv(.5+(q-128)*.004/(4*sd)));for(let y=0;y<S.ny;y++)for(let i=0;i<S.nx;i++){const q=px[(y*5*S.nx+b*S.nx+i)*4+m];if(q)I.data.set([...L[q],255],(y*S.nx+i)*4)}x.putImageData(I,0,0);return tint[id]=o}
+const geo=()=>{const w=c.clientWidth,h=c.clientHeight,g=8,pw=(w-g)/2;return{w,h,g,pw,s:pw/((pw<260?80:112)/zoom)}};
+function draw(){raf=0;if(!S||!view.dataset.map)return;const D=Math.min(devicePixelRatio||1,2),{w,h,g,pw,s}=geo();if(!w||!h)return;if(c.width!==Math.round(w*D)||c.height!==Math.round(h*D)){c.width=Math.round(w*D);c.height=Math.round(h*D)}X.setTransform(D,0,0,D,0,0);X.clearRect(0,0,w,h);const css=getComputedStyle(c);
+for(const m of[0,1]){const x0=m*(pw+g),P=(u,v)=>[x0+pw/2+(u-at.u)*s,h/2-(v-at.v)*s];X.save();X.beginPath();X.rect(x0,0,pw,h);X.clip();X.fillStyle=css.getPropertyValue('--soft');X.fillStyle=css.backgroundColor;X.fillRect(x0,0,pw,h);X.imageSmoothingEnabled=false;const[a,b]=P(0,S.ny*S.cell);X.drawImage(layer(k,m),a,b,S.nx*S.cell*s,S.ny*S.cell*s);X.lineJoin=X.lineCap='round';
+const path=L=>{X.beginPath();for(const l of L)l.forEach((q,i)=>X[i?'lineTo':'moveTo'](...P(...q)))},two=(L,o,i,W,w1)=>{path(L);X.strokeStyle=o;X.lineWidth=W;X.stroke();X.strokeStyle=i;X.lineWidth=w1;X.stroke()};
+for(const r in S.roads)two(S.roads[r],'#141414aa','#fff',3.6,1.8);for(const t of S.towns)two(t.p,'#ffffffb0','#141414',3,1.2);
+const f=(t,x,y,al='center')=>{X.font="600 13px 'Hanken Grotesk',system-ui";X.textAlign=al;X.textBaseline='middle';const q=X.measureText(t).width;X.fillStyle='#ffffffe6';X.fillRect(al==='center'?x-q/2-4:x-4,y-9,q+8,18);X.fillStyle='#141414';X.fillText(t,x,y+.5)};
+const O=B[k].o||B[k].r,R=O/2*s,ry=Math.min(h-14,h/2+R+14);for(const t of S.towns)if(TOWN.includes(t.n)){const z=t.p[0],n=z.length,[x,y]=P(z.reduce((q,e)=>q+e[0],0)/n,z.reduce((q,e)=>q+e[1],0)/n);if(x>x0+30&&x<x0+pw-30&&y>10&&y<h-10&&!(Math.abs(x-x0-pw/2)<62&&Math.abs(y-ry)<20))f(t.n,x,y)}
+for(const[r,n]of[['99','Hwy 99'],['5','I-5']]){let q,d=1e9;for(const l of S.roads[r])for(const e of l){const[x,y]=P(...e),z=Math.abs(y-h+26);if(x>x0+28&&x<x0+pw-28&&z<d&&!(Math.abs(x-x0-pw/2)<62&&Math.abs(y-ry)<20)){d=z;q=[x,y]}}if(q&&d<60)f(n,...q)}
+const ring=(r,dash)=>{X.beginPath();X.arc(x0+pw/2,h/2,r,0,7);X.setLineDash([]);X.strokeStyle='#141414';X.lineWidth=5;X.stroke();X.strokeStyle='#fff';X.lineWidth=2.5;X.setLineDash(dash?[7,6]:[]);X.stroke();X.setLineDash([])};
+if(B[k].o)ring(R,true);if(B[k].r)ring(B[k].r/2*s);else{const q=1.609*s/2;X.strokeStyle='#141414';X.lineWidth=4;X.strokeRect(x0+pw/2-q,h/2-q,2*q,2*q);X.strokeStyle='#fff';X.lineWidth=2;X.strokeRect(x0+pw/2-q,h/2-q,2*q,2*q)}
+f(`${O} km`,x0+pw/2,ry);X.restore()}read()}
+const ask=()=>{raf=raf||requestAnimationFrame(draw)};
+function read(){const a=val(k,0,at.u,at.v),b=val(k,1,at.u,at.v),w=B[k].r?`${B[k].r} km circle`:'square mile',o=B[k].o?'the dashed circle around it':'the valley average',say=v=>{const n=Math.round(Math.abs(v)*100);return n?`${n} point${n>1?'s':''} ${v>0?'sandier':'more clay-rich'}`:'about the same'};
+const n0=a!==null&&Math.round(Math.abs(a)*100),n1=b!==null&&Math.round(Math.abs(b)*100),T=a===null||b===null?'The center is outside the area both models cover. Drag the map to move it back.':`Middle ${w} against ${o}: <b>AEM model</b> ${say(a)}, <b>CVHM2</b> ${say(b)}. <b>${!n0||!n1?'Too close to call here.':(a>0)===(b>0)?'They agree here.':'They disagree here.'}</b>`;if($('szr').innerHTML!==T)$('szr').innerHTML=T}
+function set(b){k=b;document.querySelectorAll('[data-b]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.b===k));if(S)$('b1n').innerHTML=`${B[k].t} At this size the two models agree on what is sandier and what is more clay-rich in <b>${(S.bands[k].same*10).toFixed(1)} of 10 places</b>. A coin toss would get 5.`;ask()}
+function stop(){clearInterval(timer);timer=0;$('szp').dataset.on='';$('szp').setAttribute('aria-label','Play from large to small')}
+function play(){if(timer)return stop();set(4);$('szp').dataset.on=1;$('szp').setAttribute('aria-label','Pause');timer=setInterval(()=>{if(k===0)return stop();set(k-1);if(k===0)stop()},1800)}
+function move(u,v){at.u=Math.max(0,Math.min(S.nx*S.cell,u));at.v=Math.max(0,Math.min(S.ny*S.cell,v));ask()}
+function reset(){stop();at={...HOME};zoom=1;set(4)}
+const zoomBy=f=>{if(!view.dataset.map)return;zoom=Math.max(.4,Math.min(5,zoom*f));ask()};
+async function boot(){S=await(await fetch('data/scale.json')).json();const b=await createImageBitmap(await(await fetch('data/scale.webp')).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),o=new OffscreenCanvas(b.width,b.height),x=o.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);px=x.getImageData(0,0,b.width,b.height).data;
+$('b1').innerHTML=ORDER.map(b=>{const d=Math.max(4,(B[b].r||3)*.92);return`<button data-b="${b}" aria-pressed="false"><i style="width:${d}px;height:${d}px"></i><span>${B[b].l}</span><u><s style="width:${S.bands[b].r*100}%"></s></u><strong>${S.bands[b].r.toFixed(2)}</strong></button>`}).join('');
+$('szb').innerHTML='<legend>Feature size in kilometers</legend>'+ORDER.map(b=>`<button class="pill" data-b="${b}" aria-pressed="false">${B[b].s}</button>`).join('');
+document.querySelectorAll('[data-b]').forEach(e=>e.addEventListener('click',()=>{stop();set(+e.dataset.b)}));$('szp').addEventListener('click',play);$('szh').addEventListener('click',reset);$('zin').addEventListener('click',()=>zoomBy(1.3));$('zout').addEventListener('click',()=>zoomBy(1/1.3));
+let p=null;c.addEventListener('pointerdown',e=>{stop();try{c.setPointerCapture(e.pointerId)}catch{}p={x:e.clientX,y:e.clientY,m:0,id:e.pointerId}});c.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const s=geo().s,dx=e.clientX-p.x,dy=e.clientY-p.y;p.m+=Math.abs(dx)+Math.abs(dy);p.x=e.clientX;p.y=e.clientY;move(at.u-dx/s,at.v+dy/s)});
+c.addEventListener('pointerup',e=>{if(p&&p.m<6){const r=c.getBoundingClientRect(),{pw,g,h,s}=geo(),x=e.clientX-r.left,m=x>pw+g/2?1:0;move(at.u+(x-m*(pw+g)-pw/2)/s,at.v-(e.clientY-r.top-h/2)/s)}p=null});c.addEventListener('pointercancel',()=>p=null);
+c.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomBy(Math.exp(-e.deltaY*.0015))},{passive:false});
+c.addEventListener('keydown',e=>{const q=8/zoom,f={ArrowLeft:[-q,0],ArrowRight:[q,0],ArrowUp:[0,q],ArrowDown:[0,-q]}[e.key];if(f){stop();move(at.u+f[0],at.v+f[1]);e.preventDefault()}else if('+=-'.includes(e.key))zoomBy(e.key==='-'?1/1.3:1.3)});
+new ResizeObserver(ask).observe(c);new MutationObserver(ask).observe(document.documentElement,{attributes:true});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',ask);document.fonts?.ready.then(ask);
+// First arrival plays once from large to small, so the change is seen before it is explained.
+const on=()=>{if(view.dataset.map){ask();if(!seen){seen=true;if(!calm())play()}}else stop()};new MutationObserver(on).observe(view,{attributes:true,attributeFilter:['data-map']});set(4);on()}
+boot().catch(e=>{console.error(e);$('szr').textContent='The scale maps could not load.'});
+}
