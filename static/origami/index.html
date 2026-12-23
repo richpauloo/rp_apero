@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Origami library</title>
+<meta name="description" content="30 origami models that fold themselves in 3D, from paper plane to chameleon. Watch the whole fold, or go one step at a time with your own sheet.">
+<link rel="canonical" href="https://www.richpauloo.com/origami/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Origami library">
+<meta property="og:description" content="30 origami models that fold themselves in 3D, from paper plane to chameleon. Watch the whole fold, or go one step at a time with your own sheet.">
+<meta property="og:url" content="https://www.richpauloo.com/origami/">
+<meta property="og:image" content="https://www.richpauloo.com/origami/thumbs/crane.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<div id="stage">
+  <div id="bg" aria-hidden="true"></div>
+  <canvas id="cv" aria-label="3D view of the folding paper. Drag to turn it."></canvas>
+  <svg id="ov" aria-hidden="true"></svg>
+  <div id="hero">
+    <h1>Origami library</h1>
+    <p>Pick a model and the paper folds itself in 3D. Watch it all the way through, or go one step at a time with your own sheet.</p>
+    <a class="go" href="#crane">Fold the crane</a>
+  </div>
+  <header id="top">
+    <a class="btn" href="#library" id="back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Library</a>
+    <h2 id="name"></h2>
+    <nav aria-label="Options">
+      <button class="btn" data-tab="steps" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg><span>Steps</span></button>
+      <button class="btn" data-tab="paper" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v10l-6 6H4zM20 14h-6v6"/></svg><span>Paper</span></button>
+      <button class="btn" data-tab="scene" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M16 8.5h.5"/></svg><span>Background</span></button>
+    </nav>
+  </header>
+  <p id="wait" role="status" hidden></p>
+  <aside id="panel" hidden aria-label="Options"></aside>
+  <section id="dock" aria-label="Folding controls">
+    <div id="cap" aria-live="polite"><h3></h3><p></p></div>
+    <div id="bar" role="slider" tabindex="0" aria-label="Position in the folding sequence" aria-valuemin="1"></div>
+    <div id="ctl">
+      <div class="grp">
+        <button id="prev" class="ic" aria-label="Previous step" title="Previous step (left arrow)"><svg viewBox="0 0 24 24"><path d="M17.5 5.5v13L8 12zM6 5.5v13"/></svg></button>
+        <button id="play" class="ic main" aria-label="Play" title="Play or pause (space)"></button>
+        <button id="next" class="ic" aria-label="Next step" title="Next step (right arrow)"><svg viewBox="0 0 24 24"><path d="M6.5 5.5v13L16 12zM18 5.5v13"/></svg></button>
+        <button id="again" class="ic" aria-label="Replay this step" title="Replay this step (R)"><svg viewBox="0 0 24 24"><path class="nf" d="M5 12a7 7 0 1 0 2.3-5.2L5 9M5 4.5V9h4.5"/></svg></button>
+      </div>
+      <div class="seg" role="group" aria-label="How to play"><button id="mWatch">Watch it fold</button><button id="mStep">Step by step</button></div>
+      <div class="grp end">
+        <button id="speed" class="txt" aria-label="Speed"></button>
+        <button id="guide" class="txt" aria-pressed="true">Arrows</button>
+      </div>
+    </div>
+  </section>
+</div>
+<main id="lib"></main>
+<footer>
+  <p>Fold lines: <b class="v">blue dashes</b> are valley folds, toward you. <b class="m">Red dash-dots</b> are mountain folds, away from you.</p>
+  <p>Most models follow a published diagram, linked under Steps, and a few leave out its finishing touches. The dragon is this library’s own variation on the crane. The 3D motion is computed here, and no diagram images are copied.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+<script src="scenes.js"></script>
+<script src="papers.js"></script>
+<script src="catalog.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
