@@ -66,7 +66,7 @@ class Player {
     if (mi === this.mi) return; this.mi = mi; const M = this.D.mesh[mi], T = THREE, n = M.tri.length / 4; this.M = M; this.nt = n;
     const uv = new Float32Array(n * 6); for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { const v = M.tri[i * 4 + 1 + k]; uv[i * 6 + k * 2] = (M.uv[v * 2] - this.x0 + this.ox) / this.span; uv[i * 6 + k * 2 + 1] = (M.uv[v * 2 + 1] - this.y0 + this.oy) / this.span; }
     this.geo.dispose(); this.geo = new T.BufferGeometry(); this.pos = new Float32Array(n * 9); this.nor = new Float32Array(n * 9);
-    this.geo.setAttribute('position', new T.BufferAttribute(this.pos, 3)); this.geo.setAttribute('normal', new T.BufferAttribute(this.nor, 3)); this.geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); this.fid = new Float32Array(n * 3); this.geo.setAttribute('fid', new T.BufferAttribute(this.fid, 1)); this.up = new Int32Array(M.nf); this.sm = new Int32Array(M.nf); this.cornerSum = new Float32Array(n * 15); this.cornerOf = new Int32Array(n * 3);
+    this.geo.setAttribute('position', new T.BufferAttribute(this.pos, 3)); this.geo.setAttribute('normal', new T.BufferAttribute(this.nor, 3)); this.geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); this.fid = new Float32Array(n * 3); this.geo.setAttribute('fid', new T.BufferAttribute(this.fid, 1)); this.up = new Int32Array(M.nf); this.sm = new Int32Array(M.nf); this.cornerSum = new Float32Array(n * 15), this.cornerOff = new Float32Array((n * 15) / 5 * 3), this.cornerNorm = new Float64Array((n * 15) / 5 * 9); this.cornerOf = new Int32Array(n * 3);
     { const E = new Map(), L = this.links = []; for (let i = 0; i < n; i++) { const [f, a, b, c] = M.tri.slice(i * 4, i * 4 + 4); for (const [p, q] of [[a, b], [b, c], [c, a]]) { const k = p < q ? p * 65536 + q : q * 65536 + p, o = E.get(k); if (o === undefined) E.set(k, f); else if (o !== f) L.push([o, f, p, q]); } } }
     { const U = M.uv, C = this.D.creases, on = (v, c) => { const dx = c[2] - c[0], dy = c[3] - c[1], l = Math.hypot(dx, dy) || 1, x = U[v * 2] - c[0], y = U[v * 2 + 1] - c[1], t = (x * dx + y * dy) / l; return Math.abs(x * dy - y * dx) / l < 2e-3 && t > -2e-3 && t < l + 2e-3; };
       M.soft = M.soft || this.links.map(l => !C.some(c => on(l[2], c) && on(l[3], c))); this.links.forEach((l, i) => l[4] = M.soft[i]); } // facets split only so the paper can curve
@@ -81,15 +81,46 @@ class Player {
     this.setMesh(s.m); this.early = this.guides && s.c && s.c.length && x < .4 ? this.liveLinks(s) : null; const { M, P, N, pos, nor, nt } = this; this.sample(s, x, P); N.fill(0); const tr = M.tri;
     for (let i = 0; i < nt; i++) { const f = tr[i * 4] * 3, a = tr[i * 4 + 1] * 3, b = tr[i * 4 + 2] * 3, c = tr[i * 4 + 3] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2]; N[f] += uy * vz - uz * vy; N[f + 1] += uz * vx - ux * vz; N[f + 2] += ux * vy - uy * vx; }
     for (let f = 0; f < N.length; f += 3) { const l = Math.hypot(N[f], N[f + 1], N[f + 2]) || 1; N[f] /= l; N[f + 1] /= l; N[f + 2] /= l; }
+    if (!s.turn) { // which way each facet faces before and after the move, to know how far it has turned
+      const at = x => { const Q = new Float32Array(P.length), R = new Float32Array(N.length); this.sample(s, x, Q); for (let i = 0; i < nt; i++) { const f = tr[i * 4] * 3, a = tr[i * 4 + 1] * 3, b = tr[i * 4 + 2] * 3, c = tr[i * 4 + 3] * 3, ux = Q[b] - Q[a], uy = Q[b + 1] - Q[a + 1], uz = Q[b + 2] - Q[a + 2], vx = Q[c] - Q[a], vy = Q[c + 1] - Q[a + 1], vz = Q[c + 2] - Q[a + 2]; R[f] += uy * vz - uz * vy; R[f + 1] += uz * vx - ux * vz; R[f + 2] += ux * vy - uy * vx; } for (let f = 0; f < R.length; f += 3) { const l = Math.hypot(R[f], R[f + 1], R[f + 2]) || 1; R[f] /= l; R[f + 1] /= l; R[f + 2] /= l; } return R; };
+      s.turn = [at(0), at(1)];
+    }
     this.patches();
     // curved paper is many small facets: share normals and thickness across each patch so it has no seams
     const co = s.o + s.n * P.length, nf = M.nf, u = Math.min(1, Math.max(0, x));
+    // a facet that turns over takes its new place in the stack as it turns, not by the clock: until it has turned it must stay under what lies on it
+    const W = this.place = this.place && this.place.length === nf ? this.place : new Float32Array(nf); { const Z = s.swap, step = q => { q = Math.min(1, Math.max(0, q)); return q * q * (3 - 2 * q); }, [A, B] = s.turn, dot = (R, o, i = o) => Math.min(1, Math.max(-1, R[o] * N[i] + R[o + 1] * N[i + 1] + R[o + 2] * N[i + 2])); for (let f = 0; f < nf; f++) { const o = f * 3; let w = Z ? step((u - Z[0]) / (Z[1] - Z[0])) : u; if (A[o] * B[o] + A[o + 1] * B[o + 1] + A[o + 2] * B[o + 2] < -.5) { const a = Math.acos(dot(A, o)), b = Math.acos(dot(B, o)); w = step(a / (a + b || 1)); if (Z) for (let k = 0; k < Z[2]; k++) w = step(w); } W[f] = this.q[co + f] * (1 - w) + this.q[co + nf + f] * w; }
+      // a stack that swings out on a hinge and comes back the same way up: while it stands on edge its height no longer lifts it off the hinge
+      if (s.g) { const L = []; for (let f = 0; f < nf; f++) { const o = f * 3, c = dot(A, o); if (c > .9999 || A[o] * B[o] + A[o + 1] * B[o + 1] + A[o + 2] * B[o + 2] < -.5) continue; let g = L.find(g => Math.abs(dot(N, o, g.o)) > .999); if (!g) L.push(g = { o, c, m: 0, F: [] }); const k = dot(N, o, g.o) > 0 ? 1 : -1; g.m += k * W[f]; g.F.push([f, k]); }
+        for (const g of L) for (const [f, k] of g.F) W[f] += k * g.m / g.F.length * (g.c - 1); } }
     for (let i = 0; i < this.sm.length; i++) this.sm[i] = i; const find = i => { const U = this.sm; while (U[i] !== i) i = U[i] = U[U[i]]; return i; };
-    const lift = f => this.q[co + f] * (1 - u) + this.q[co + nf + f] * u; for (const l of this.links) { const a = l[0] * 3, b = l[1] * 3, d = N[a] * N[b] + N[a + 1] * N[b + 1] + N[a + 2] * N[b + 2]; if (l[4] ? d > .2 : d > .988 && Math.abs(lift(l[0]) - lift(l[1])) < 2) { const p = find(l[0]), q = find(l[1]); if (p !== q) this.sm[Math.max(p, q)] = Math.min(p, q); } }
+    const lift = f => W[f]; for (const l of this.links) { const a = l[0] * 3, b = l[1] * 3, d = N[a] * N[b] + N[a + 1] * N[b + 1] + N[a + 2] * N[b + 2]; if (l[4] ? d > .2 : d > .988 && Math.abs(lift(l[0]) - lift(l[1])) < 2) { const p = find(l[0]), q = find(l[1]); if (p !== q) this.sm[Math.max(p, q)] = Math.min(p, q); } }
     const A = this.cornerSum, H = this.cornerOf, seen = new Map(), nv = P.length / 3; let n = 0;
-    for (let i = 0; i < nt; i++) { const f = tr[i * 4], g = find(f), e = (this.q[co + f] * (1 - u) + this.q[co + nf + f] * u) / 100 * this.EPS; for (let k = 0; k < 3; k++) { const key = g * nv + tr[i * 4 + 1 + k]; let j = seen.get(key); if (j === undefined) { j = n++; seen.set(key, j); A.fill(0, j * 5, j * 5 + 5); } H[i * 3 + k] = j; A[j * 5] += N[f * 3]; A[j * 5 + 1] += N[f * 3 + 1]; A[j * 5 + 2] += N[f * 3 + 2]; A[j * 5 + 3] += e; A[j * 5 + 4]++; } }
+    for (let i = 0; i < nt; i++) { const f = tr[i * 4], g = find(f), e = W[f] / 100 * this.EPS; for (let k = 0; k < 3; k++) { const key = g * nv + tr[i * 4 + 1 + k]; let j = seen.get(key); if (j === undefined) { j = n++; seen.set(key, j); A.fill(0, j * 5, j * 5 + 5); } H[i * 3 + k] = j; A[j * 5] += N[f * 3]; A[j * 5 + 1] += N[f * 3 + 1]; A[j * 5 + 2] += N[f * 3 + 2]; A[j * 5 + 3] += e; A[j * 5 + 4]++; } }
     for (let j = 0; j < n; j++) { const o = j * 5, l = Math.hypot(A[o], A[o + 1], A[o + 2]) || 1; A[o] /= l; A[o + 1] /= l; A[o + 2] /= l; A[o + 3] /= A[o + 4]; }
-    for (let c = 0; c < nt * 3; c++) { const v = tr[(c / 3 | 0) * 4 + 1 + c % 3] * 3, o = c * 3, j = H[c] * 5; for (let k = 0; k < 3; k++) { nor[o + k] = A[j + k]; pos[o + k] = P[v + k] + A[j + k] * A[j + 3]; } }
+    // paper runs on across an unfolded crease: where its two sides sit at different heights, let them meet in the middle
+    let flat = null; { const J = new Map(), top = i => { let r = i; while (J.has(r)) r = J.get(r); return r; }; let any = false;
+      for (const l of this.links) { const a = l[0] * 3, b = l[1] * 3, p = find(l[0]), q = find(l[1]); if (p === q || N[a] * N[b] + N[a + 1] * N[b + 1] + N[a + 2] * N[b + 2] < .97) continue; for (const v of [l[2], l[3]]) { const i = seen.get(p * nv + v), j = seen.get(q * nv + v); if (i === undefined || j === undefined) continue; const x = top(i), y = top(j); if (x !== y) { J.set(Math.max(x, y), Math.min(x, y)); any = true; } } }
+      if (any) { const S = new Map(); for (let j = 0; j < n; j++) { const r = top(j), o = S.get(r) || [0, 0]; o[0] += A[j * 5 + 3]; o[1]++; S.set(r, o); } for (let j = 0; j < n; j++) { const o = S.get(top(j)); if (o[1] > 1) A[j * 5 + 3] = o[0] / o[1]; } flat = top; } }
+    // a stack of layers turns a half-open crease on a mitre, so no layer cuts into the next one at the hinge; each corner only slides within its own sheet
+    const O = this.cornerOff, Q = this.cornerNorm; for (let j = 0; j < n; j++) { const o = j * 5, w = 10, a = A[o] * w, b = A[o + 1] * w, c = A[o + 2] * w, h = A[o + 3] * w, q = j * 9; Q[q] = a * a; Q[q + 1] = a * b; Q[q + 2] = a * c; Q[q + 3] = b * b; Q[q + 4] = b * c; Q[q + 5] = c * c; Q[q + 6] = a * h; Q[q + 7] = b * h; Q[q + 8] = c * h; }
+    for (const l of this.links) {
+      const p = find(l[0]), q = find(l[1]); if (p === q) continue;
+      for (const v of [l[2], l[3]]) {
+        const i = seen.get(p * nv + v), j = seen.get(q * nv + v); if (i === undefined || j === undefined) continue; const a = i * 5, b = j * 5, d = A[a] * A[b] + A[a + 1] * A[b + 1] + A[a + 2] * A[b + 2];
+        let w = Math.min(1, Math.max(0, (d + .6) / .3)); w *= w * (3 - 2 * w) * Math.max(0, 1 - Math.abs(A[a + 3] - A[b + 3]) / this.EPS / 1.5); if (!w) continue;
+        for (const [x, y] of [[i * 9, b], [j * 9, a]]) { const X = A[y], Y = A[y + 1], Z = A[y + 2], h = A[y + 3]; Q[x] += w * X * X; Q[x + 1] += w * X * Y; Q[x + 2] += w * X * Z; Q[x + 3] += w * Y * Y; Q[x + 4] += w * Y * Z; Q[x + 5] += w * Z * Z; Q[x + 6] += w * X * h; Q[x + 7] += w * Y * h; Q[x + 8] += w * Z * h; }
+      }
+    }
+    for (let j = 0; j < n; j++) {
+      const q = j * 9, a = Q[q] + .02, b = Q[q + 1], c = Q[q + 2], d = Q[q + 3] + .02, e = Q[q + 4], f = Q[q + 5] + .02, x = Q[q + 6], y = Q[q + 7], z = Q[q + 8], A0 = d * f - e * e, B0 = c * e - b * f, C0 = b * e - c * d, D = a * A0 + b * B0 + c * C0;
+      O[j * 3] = (A0 * x + B0 * y + C0 * z) / D; O[j * 3 + 1] = (B0 * x + (a * f - c * c) * y + (b * c - a * e) * z) / D; O[j * 3 + 2] = (C0 * x + (b * c - a * e) * y + (a * d - b * b) * z) / D;
+    }
+    if (flat) {
+      const S = new Map(); for (let j = 0; j < n; j++) { const r = flat(j), o = S.get(r) || [0, 0, 0, 0]; for (let k = 0; k < 3; k++) o[k] += O[j * 3 + k]; o[3]++; S.set(r, o); }
+      for (let j = 0; j < n; j++) { const o = S.get(flat(j)); if (o[3] > 1) for (let k = 0; k < 3; k++) O[j * 3 + k] = o[k] / o[3]; }
+    }
+    for (let c = 0; c < nt * 3; c++) { const v = tr[(c / 3 | 0) * 4 + 1 + c % 3] * 3, o = c * 3, j = H[c]; for (let k = 0; k < 3; k++) { nor[o + k] = A[j * 5 + k]; pos[o + k] = P[v + k] + O[j * 3 + k]; } }
     this.geo.attributes.position.needsUpdate = this.geo.attributes.normal.needsUpdate = true;
   }
   /* ---------- time ---------- */
