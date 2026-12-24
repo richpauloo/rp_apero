@@ -53,6 +53,7 @@ h1{font-weight:900;font-size:clamp(42px,6.2vw,76px);line-height:1;letter-spacing
 .card small{font-size:14px;opacity:.82}
 @media(min-width:1060px){.grid{grid-template-columns:repeat(4,1fr)}.lv:first-child .grid{grid-template-columns:repeat(5,1fr)}.lv:nth-child(n+2) .card:is(:first-child,:nth-child(8)){grid-area:span 2/span 2;display:flex;flex-direction:column}.lv:nth-child(n+2) .card:nth-child(8){grid-column:3/span 2}.lv:nth-child(n+2) .card:is(:first-child,:nth-child(8)) .im{flex:1;aspect-ratio:auto}.lv:nth-child(n+2) .card:is(:first-child,:nth-child(8)) img{position:absolute;inset:0}.lv:nth-child(n+2) .card:is(:first-child,:nth-child(8)) h3{font-size:28px}}
 footer{padding:32px max(24px,calc(50% - 600px)) 48px;background:#fff;color:var(--soft);font-size:15px}
+footer .tale{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:26px;align-items:center;max-width:760px;margin-bottom:30px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.45}footer .tale img{width:100%;height:auto;display:block}footer .tale b{display:block;font-weight:900;font-size:26px;line-height:1.15;margin-bottom:6px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--red)}@media(max-width:560px){footer .tale{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;font-size:15px}footer .tale b{font-size:21px}}
 footer p{max-width:72ch}footer p+p{margin-top:8px}
 footer .v{color:#0b5fd0}footer .m{color:#d3143f}
 

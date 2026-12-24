@@ -68,10 +68,17 @@
   });
   const openTab = t => { tab = tab === t ? null : t; $('#panel').scrollTop = 0; drawPanel(); };
 
+  /* where the library was scrolled to when you left it, so going back puts you there again */
+  let homeY = 0, came = ''; if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (/back_forward|reload/.test(performance.getEntriesByType?.('navigation')[0]?.type)) try { homeY = +sessionStorage.getItem('ori-y') || 0; } catch { }
+  addEventListener('scroll', () => { if (home && body.className === 'home') homeY = scrollY; }, { passive: true });
+  addEventListener('pagehide', () => { try { sessionStorage.setItem('ori-y', homeY); } catch { } });
+  const settle = () => { const y = homeY; scrollTo(0, y); if (came) document.querySelector(`#lib a[href="#${came}"]`)?.focus({ preventScroll: true }); return y; };
+
   /* routing */
   const show = async id => {
-    const m = Catalog.find(x => x.id === id), wasHome = home; home = !m; const target = m || Catalog.find(x => x.id === 'crane'); body.className = home ? 'home' : 'studio'; document.title = home ? 'Origami library' : `${m.name}, origami library`; tab = null; $('#panel').hidden = true; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-expanded', false)); if (!P) return;
-    playing = false; wantLoad = target.id; if (!home) { scrollTo(0, 0); $('#name').textContent = m.name; } info = target; look = lookOf(target); setScene(look.scene); $('#ov').innerHTML = '';
+    const m = Catalog.find(x => x.id === id), wasHome = home; if (wasHome && m && body.dataset.up) homeY = scrollY; body.dataset.up = 1; home = !m; const target = m || Catalog.find(x => x.id === 'crane'); body.className = home ? 'home' : 'studio'; document.title = home ? 'Origami library' : `${m.name}, origami library`; tab = null; $('#panel').hidden = true; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-expanded', false)); if (home) settle(); else { came = id; scrollTo(0, 0); } if (!P) return;
+    playing = false; wantLoad = target.id; if (!home) $('#name').textContent = m.name; info = target; look = lookOf(target); setScene(look.scene); $('#ov').innerHTML = '';
     const w = $('#wait'), slow = setTimeout(() => { w.hidden = false; w.textContent = 'Getting the paper ready'; }, 250); let D; try { D = await fetchModel(target.id); } catch { clearTimeout(slow); if (wantLoad === target.id) { w.hidden = false; w.textContent = 'This model didn’t load. Check your connection, then open it again from the library.'; } return; }
     clearTimeout(slow); w.hidden = true; if (wantLoad !== target.id) return; P.guides = !home && store.get('guides', true); P.look = look; P.load(D, target); P.locked = home; px = 9; shown = -1; stopAt = Infinity;
     $('#bar').innerHTML = P.steps.map(s => `<i style="--w:${(s.end - s.t0).toFixed(2)}"></i>`).join(''); layout();
@@ -96,5 +103,5 @@
     if (!home) { caption(); strip(); parallax(); } P.frame(dt, !calm);
   }; requestAnimationFrame(tick);
   window.origami = { get player() { return P; }, set playing(v) { playing = v; }, layout }; // for checks in the console
-  if (P) route();
+  route(); if (home && homeY) { const y = homeY; document.fonts?.ready.then(() => { if (home && Math.abs(homeY - y) < 2) scrollTo(0, y); }); }
 }
